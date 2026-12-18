@@ -1,0 +1,40 @@
+[project]
+name = "prunejuice-nogon"
+version = "0.1.0"
+description = "PruneJuice plugin: Nogon label-scoped search and the gated one-way wiki mirror (workon FEAT-12)"
+requires-python = ">=3.13"
+dependencies = ["prunejuice", "tomlkit>=0.13"]
+
+[project.entry-points.prunejuice]
+nogon = "prunejuice_nogon"
+
+[tool.uv.sources]
+# prunejuice is private and not on PyPI. TODO: switch `branch` to "main" once the split is merged.
+prunejuice = { git = "https://github.com/PlanterBox/prunejuice", branch = "split-plugins" }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prunejuice_nogon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prunejuice", "prunejuice_nogon"]
