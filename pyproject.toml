@@ -10,7 +10,7 @@ nogon = "prunejuice_nogon"
 
 [tool.uv.sources]
 # prunejuice is private and not on PyPI. TODO: switch `branch` to "main" once the split is merged.
-prunejuice = { git = "https://github.com/PlanterBox/prunejuice", branch = "split-plugins" }
+prunejuice = { git = "https://github.com/PlanterBox/prunejuice", branch = "main" }
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]

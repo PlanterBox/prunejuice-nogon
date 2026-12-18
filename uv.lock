@@ -71,7 +71,7 @@ wheels = [
 [[package]]
 name = "prunejuice"
 version = "0.1.0"
-source = { git = "https://github.com/PlanterBox/prunejuice?branch=split-plugins#b546dbbf8522e69f09b141fa7e1d250c72127267" }
+source = { git = "https://github.com/PlanterBox/prunejuice?branch=main#e15ec58985b7c11d53c834ca38f83a68caf99ee9" }
 dependencies = [
     { name = "markdown-it-py" },
     { name = "pluggy" },
@@ -96,7 +96,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "prunejuice", git = "https://github.com/PlanterBox/prunejuice?branch=split-plugins" },
+    { name = "prunejuice", git = "https://github.com/PlanterBox/prunejuice?branch=main" },
     { name = "tomlkit", specifier = ">=0.13" },
 ]
 
